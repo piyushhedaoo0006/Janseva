@@ -13,7 +13,7 @@ const TABS = [
   { key:'profile',  icon:'person',     label:'Profile', route:'/profile'        },
 ];
 
-export default function BottomNav({ active }) {
+export default function BottomNav({ active, phone }) {
   const router = useRouter();
 
   return (
@@ -22,14 +22,25 @@ export default function BottomNav({ active }) {
         {TABS.map(tab => {
           const isActive = active === tab.key;
           if (tab.fab) return (
-            <TouchableOpacity key={tab.key} onPress={() => router.push(tab.route)} style={S.fabWrap}>
+            // <TouchableOpacity key={tab.key} onPress={() => router.push(tab.route)} style={S.fabWrap}>
+            <TouchableOpacity 
+                key={tab.key} 
+                onPress={() => router.push({ pathname: tab.route, params: { phone } })} 
+                style={S.fabWrap}
+              >
               <LinearGradient colors={['#10b981','#059669']} style={S.fab}>
                 <Ionicons name={tab.icon} size={30} color="#fff" />
               </LinearGradient>
             </TouchableOpacity>
           );
           return (
-            <TabItem key={tab.key} tab={tab} active={isActive} onPress={() => router.push(tab.route)} />
+            // <TabItem key={tab.key} tab={tab} active={isActive} onPress={() => router.push(tab.route)} />
+            <TabItem 
+                  key={tab.key} 
+                  tab={tab} 
+                  active={isActive} 
+                  onPress={() => router.push({ pathname: tab.route, params: { phone } })} 
+                />
           );
         })}
       </View>
